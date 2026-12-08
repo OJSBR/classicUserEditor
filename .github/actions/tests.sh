@@ -8,7 +8,7 @@
 set +e
 status=0
 
-npx cypress run  --headless --browser chrome  --config '{"specPattern":["plugins/generic/classicUserEditor/cypress/tests/functional/*.cy.js"]}'
+npx cypress run  --headless --browser electron  --config '{"specPattern":["plugins/generic/classicUserEditor/cypress/tests/functional/*.cy.js"]}'
 cypress=$?
 [ $cypress -ne 0 ] && status=$cypress
 
