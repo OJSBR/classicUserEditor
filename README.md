@@ -2,10 +2,10 @@
 
 [![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
 [![OMP](https://img.shields.io/badge/OMP-3.5-brightgreen)](https://pkp.sfu.ca/omp/)
-[![Version](https://img.shields.io/badge/version-5.1.0.0-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.1.1.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OJS / OMP 3.5](https://github.com/OJSBR/classicUserEditor/releases/download/5.1.0.0/classicUserEditor-5.1.0.0.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS / OMP 3.5](https://github.com/OJSBR/classicUserEditor/releases/download/5.1.1.0/classicUserEditor-5.1.1.0.tar.gz) — or browse all [Releases](../../releases).
 
 A generic plugin for **Open Journal Systems (OJS)** and **Open Monograph Press (OMP)** that
 gives managers and administrators **direct editing of users** again — given name, family name,
@@ -23,7 +23,7 @@ manager keeps working alongside it.
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.1.0.0 |
+| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.1.1.0 |
 
 > Since 1.0.2.0 the same package serves OJS and OMP. The former `classicUserEditorOmp`
 > repository is archived; its releases stay available there.
@@ -49,14 +49,18 @@ Adds an **"Edit users (classic)"** tab to Settings → Users & Roles with the fu
 The **3.5 invitation manager is untouched** in the *Users* tab — both paths work in parallel:
 invite when you want the person to confirm, edit directly when the team has to fix a record.
 
-### "Appear on Masthead" only for the Editorial Team roles
+### "Appear on Masthead" only for the roles the person has
 
 The *Appear on Masthead* block that 3.5 added to the classic form lists **every** role of the
 journal, including roles that never appear on the Editorial Team page, such as Author or Reader.
 
-The plugin keeps in that list only the roles that can actually appear there: those flagged for the
-masthead under **Roles**, reviewers excluded (core lists reviewers by their completed reviews, not by
-role). This is done on the server, through the form's own `userdetailsform::display` and
+The core list also comes all checked, including roles the person does not have. The plugin keeps in
+that list only the roles **the person has** that can actually appear on the Editorial Team page:
+those flagged for the masthead under **Roles**, reviewers excluded (core lists reviewers by their
+completed reviews, not by role). Checking a role under **Roles** shows its option at once, and
+unchecking hides it, through a small style sheet (no script). This is what the 3.5 invitations do:
+they ask about the masthead only for the role being given. With no such role checked, the heading is
+not shown. This is done on the server, through the form's own `userdetailsform::display` and
 `userroleform::display` hooks — no script and no template change.
 
 The roles left out of the list keep, on save, exactly what their untouched checkbox would have
@@ -143,7 +147,7 @@ The invitation manager stays available alongside it.
   OJS 3.3 — and that the classic form opens untouched by any script, with *Appear on Masthead*
   shorter than the list of roles and no reviewer in it. Nothing is saved: the form is opened and
   closed.
-- Verified by hand on OJS 3.5.0.7: the list shows only the Editorial Team roles, and saving keeps
+- Verified by hand on OJS 3.5.0.7: the list shows only the Editorial Team roles the person has, and saving keeps
   the stored value of the roles left out.
 
 Tests are kept in the repository and are not part of the release package.
@@ -194,7 +198,7 @@ continua funcionando em paralelo.
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.x e OMP 3.5.x | `stable-3_5_0` *(padrão)* | 5.1.0.0 |
+| OJS 3.5.x e OMP 3.5.x | `stable-3_5_0` *(padrão)* | 5.1.1.0 |
 
 > A partir da 1.0.2.0 o mesmo pacote serve OJS e OMP. O repositório `classicUserEditorOmp`
 > está arquivado; as releases dele continuam disponíveis lá.
@@ -222,15 +226,19 @@ O **gerenciador de convites do 3.5 continua intacto** na aba *Usuários* — os 
 funcionam em paralelo: convite quando você quer a confirmação da pessoa, edição direta quando a
 equipe precisa corrigir um cadastro.
 
-#### "Aparecer no expediente" só nos papéis da Equipe Editorial
+#### "Aparecer no expediente" só nos papéis que a pessoa tem
 
 O bloco *Aparecer no expediente* que o 3.5 acrescentou ao formulário clássico lista **todos** os
 papéis da revista, inclusive papéis que nunca aparecem na página Equipe Editorial, como Autor ou
 Leitor.
 
-O plugin deixa nessa lista só os papéis que podem mesmo aparecer lá: os marcados como expediente em
-**Papéis**, sem os de avaliador (o núcleo lista avaliadores pelos pareceres concluídos, não pelo
-papel). Isso é feito no servidor, pelos ganchos do próprio formulário (`userdetailsform::display` e
+A lista do núcleo também vem toda marcada, inclusive com papéis que a pessoa não tem. O plugin deixa
+nessa lista só os papéis **que a pessoa tem** e que podem mesmo aparecer na página Equipe Editorial:
+os marcados como expediente em **Papéis**, sem os de avaliador (o núcleo lista avaliadores pelos
+pareceres concluídos, não pelo papel). Marcar um papel em **Papéis** mostra a opção dele na hora, e
+desmarcar esconde, por uma pequena folha de estilo (sem script). É o que fazem os convites do 3.5:
+perguntam sobre o expediente só para o papel que está sendo dado. Sem nenhum desses papéis marcado,
+o título não aparece. Isso é feito no servidor, pelos ganchos do próprio formulário (`userdetailsform::display` e
 `userroleform::display`), sem script e sem trocar template.
 
 Os papéis que saem da lista guardam, ao salvar, exatamente o que a caixa intocada enviaria: o valor
@@ -296,7 +304,7 @@ liga o plugin e lista os usuários na aba do plugin; com uma conta comum da revi
 (`editableUserId`, `editableUserName`), confere ainda que a coluna Papéis mostra designação sem data
 de início — como ficam todas numa base migrada do OJS 3.3 — e que o formulário clássico abre sem nenhum
 script do plugin, com *Aparecer no expediente* menor que a lista de papéis e sem avaliador; nada é
-salvo. Conferido à mão no OJS 3.5.0.7: a lista mostra só os papéis da Equipe Editorial, e salvar
+salvo. Conferido à mão no OJS 3.5.0.7: a lista mostra só os papéis da Equipe Editorial que a pessoa tem, e salvar
 mantém o valor gravado dos papéis que saem da lista.
 
 Os testes ficam no repositório e não fazem parte do pacote da release.

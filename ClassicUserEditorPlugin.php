@@ -108,9 +108,15 @@ class ClassicUserEditorPlugin extends GenericPlugin
 
     /**
      * Hooks userdetailsform::display and userroleform::display — the core form
-     * lists every role of the journal under "Appear on Masthead", including
-     * roles that never appear on the Editorial Team page (Author, Reader...).
-     * Only the roles that do appear there are kept in the list.
+     * lists every role of the journal under "Appear on Masthead", all checked,
+     * including roles the person does not have and roles that never appear on
+     * the Editorial Team page (Author, Reader...).
+     *
+     * Only the roles that do appear there are kept in the list, and a small
+     * style sheet (no script) shows each of them only while its role is
+     * checked under "Roles", as the 3.5 invitations ask about the masthead only
+     * for the role being given. Checking a role shows its option at once;
+     * with no such role checked the "Appear on Masthead" heading is hidden.
      *
      * The hook runs inside Form::fetch(), after the form assigned its template
      * variables and before the template is rendered.
@@ -130,9 +136,56 @@ class ClassicUserEditorPlugin extends GenericPlugin
             return Hook::CONTINUE;
         }
 
-        $templateMgr->assign('defaultMastheadUserGroups', $this->getMastheadChoices($offered, $context->getId()));
+        $choices = $this->getMastheadChoices($offered, $context->getId());
+        $templateMgr->assign('defaultMastheadUserGroups', $choices);
+
+        $style = $this->getMastheadStyle(array_keys($choices));
+        $templateMgr->registerFilter(
+            'output',
+            fn (string $output) => $this->addMastheadStyle($output, $style),
+            'classicUserEditorMasthead'
+        );
 
         return Hook::CONTINUE;
+    }
+
+    /**
+     * Inserts the style sheet of getMastheadStyle() right after the opening
+     * tag of the user forms, once.
+     */
+    public function addMastheadStyle(string $output, string $style): string
+    {
+        if (str_contains($output, 'data-classic-user-editor') || !preg_match('#<form\b[^>]*\bid="(userDetailsForm|userRoleForm)"[^>]*>#', $output, $match, PREG_OFFSET_CAPTURE)) {
+            return $output;
+        }
+        $at = $match[0][1] + strlen($match[0][0]);
+        return substr($output, 0, $at) . $style . substr($output, $at);
+    }
+
+    /**
+     * CSS that shows the "Appear on Masthead" option of a role only while that
+     * role is checked under "Roles", and hides the heading while none is.
+     *
+     * @param int[] $userGroupIds the roles offered under "Appear on Masthead"
+     */
+    public function getMastheadStyle(array $userGroupIds): string
+    {
+        $forms = ['#userDetailsForm', '#userRoleForm'];
+        $role = fn (int $id) => 'input[name="userGroupIds[]"][value="' . $id . '"]:checked';
+        $masthead = fn (int $id) => 'li:has(input[name="mastheadUserGroupIds[]"][value="' . $id . '"])';
+        $list = 'ul:has(input[name="mastheadUserGroupIds[]"])';
+
+        $rules = [];
+        foreach ($forms as $form) {
+            foreach (array_map('intval', $userGroupIds) as $id) {
+                $rules[] = $form . ':not(:has(' . $role($id) . ')) ' . $masthead($id);
+            }
+            $any = $userGroupIds ? implode(', ', array_map($role, array_map('intval', $userGroupIds))) : 'input[name="userGroupIds[]"]:checked:not(:checked)';
+            $rules[] = $form . ':not(:has(' . $any . ')) ' . $list;
+            $rules[] = $form . ' ul.checkbox_and_radiobutton:not(:has(input))';
+        }
+
+        return '<style data-classic-user-editor>' . implode(",\n", $rules) . " { display: none; }</style>";
     }
 
     /**
@@ -142,8 +195,8 @@ class ClassicUserEditorPlugin extends GenericPlugin
      * The roles left out of the list by limitMastheadChoices() submit no
      * checkbox, and the core form would save them as "not on the masthead".
      * They are submitted here exactly as the untouched core checkbox would
-     * have been: the value the assignment already has, or "on the masthead"
-     * (core's default) for a role being assigned now.
+     * have been: the value the assignment already has, or core's default for
+     * a role assigned now.
      *
      * @param array $args [$form, &$value]
      */
