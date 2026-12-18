@@ -17,7 +17,7 @@ manager keeps working alongside it.
 > shipped in pkp-lib 3.5. The plugin, **developed and maintained by [OJSBR](https://ojsbr.com)**,
 > only brings that screen back. See [Credits & authorship](#credits--authorship).
 >
-> **Before enabling it, read [Data protection: where this plugin fits](#data-protection-where-this-plugin-fits).**
+> **Focused on journals that are not subject to the GDPR:** see [GDPR and who this plugin is for](#gdpr-and-who-this-plugin-is-for).
 
 ## Compatibility & branches
 
@@ -97,31 +97,15 @@ administrators. Every action is still authorised by core itself
 (`Validation::getAdministrationLevel()`), which prevents, for example, a manager of one journal
 from editing an account they have no authority over.
 
-## Data protection: where this plugin fits
+## GDPR and who this plugin is for
 
-**Why OJS 3.5 moved to invitations.** In 3.5, PKP changed user maintenance so that the person
-confirms what is done to their own account: an invitation to take a role, a change that the person
-accepts. That design follows data protection laws such as the European Union's **GDPR**, which ask
-that people stay informed about, and in control of, the personal data and roles attached to them.
+In OJS 3.5, PKP moved user maintenance to invitations so that the person confirms what is done to
+their own account, in line with data protection laws such as the European Union's **GDPR**.
 
-**What this plugin changes.** It lets journal managers and administrators edit a user's name, email
-and roles **directly, without the person's confirmation**, as in OJS 3.4 and earlier. The person is
-not asked and, unless the team writes to them, is not told.
-
-**Where it can be used.**
-
-- **Where the GDPR does not apply** and local law does not require the person's confirmation, the
-  plugin saves the extra work the invitations bring to system administrators. PKP itself pointed
-  this out in the [community forum](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912).
-- **Where the GDPR applies** (EU and EEA journals, or journals that process data of people in the
-  EU), and **under similar laws** (Brazil's LGPD, the UK GDPR and others), the journal is the data
-  controller and must have a lawful basis for each change. Correcting an obvious error at the
-  person's own request is usually fine; changing someone's email or giving them a role without
-  telling them may not be. Check with your institution's data protection officer before enabling
-  the plugin, and keep using the invitations when the person should confirm the change.
-
-In every case, the responsibility for each change rests with the journal that makes it. This plugin
-does not give legal advice and does not decide for you whether direct editing is allowed.
+This plugin is focused on helping the journals that are **not subject to the GDPR**: there, direct
+editing of names, emails and roles saves managers and system administrators the extra work the
+invitations bring, as PKP itself pointed out in the [community forum](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912).
+The invitation manager stays available alongside it.
 
 ## How it works (technical)
 
@@ -204,7 +188,7 @@ continua funcionando em paralelo.
 > OMP até a versão 3.4, e que continuam no pkp-lib 3.5. O plugin, **desenvolvido e mantido pela
 > [OJSBR](https://ojsbr.com)**, apenas traz essa tela de volta. Veja [Créditos e autoria](#créditos-e-autoria).
 >
-> **Antes de ativar, leia [Proteção de dados: onde este plugin cabe](#proteção-de-dados-onde-este-plugin-cabe).**
+> **Foco nas revistas que não estão sujeitas ao GDPR:** veja [GDPR e para quem é este plugin](#gdpr-e-para-quem-é-este-plugin).
 
 ### Compatibilidade e branches
 
@@ -282,31 +266,16 @@ Usuários e Papéis**. Não há nada para configurar.
 A aba só existe na página Usuários e Papéis, acessível a gerentes da revista e administradores.
 Cada ação continua validada pelo próprio núcleo (`Validation::getAdministrationLevel()`).
 
-### Proteção de dados: onde este plugin cabe
+### GDPR e para quem é este plugin
 
-**Por que o OJS 3.5 passou a usar convites.** No 3.5, a PKP mudou a manutenção de usuários para que a
-própria pessoa confirme o que é feito na conta dela: o convite para assumir um papel, a mudança que
-ela aceita. Esse desenho segue leis de proteção de dados como o **GDPR** da União Europeia, que pedem
-que a pessoa saiba e tenha controle sobre os dados pessoais e os papéis ligados a ela.
+No OJS 3.5, a PKP passou a manutenção de usuários para convites, para que a própria pessoa confirme
+o que é feito na conta dela, em linha com leis de proteção de dados como o **GDPR** da União
+Europeia.
 
-**O que este plugin muda.** Ele permite que gerentes e administradores editem nome, e-mail e papéis
-de um usuário **diretamente, sem a confirmação da pessoa**, como no OJS 3.4 e anteriores. A pessoa
-não é consultada e, se a equipe não escrever a ela, também não é avisada.
-
-**Onde pode ser usado.**
-
-- **Onde o GDPR não se aplica** e a lei local não exige a confirmação da pessoa, o plugin poupa o
-  trabalho extra que os convites trazem aos administradores do sistema. A própria PKP apontou isso no
-  [fórum da comunidade](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912).
-- **Onde o GDPR se aplica** (revistas da União Europeia e do Espaço Econômico Europeu, ou que tratam
-  dados de pessoas na UE), e **sob leis parecidas** (a LGPD no Brasil, o UK GDPR e outras), a
-  revista é a controladora dos dados e precisa de base legal para cada mudança. Corrigir um erro
-  evidente a pedido da própria pessoa costuma ser tranquilo; trocar o e-mail de alguém ou dar um papel
-  sem avisar pode não ser. Consulte o encarregado de dados (DPO) da instituição antes de ativar o
-  plugin e continue usando os convites quando a pessoa deve confirmar a mudança.
-
-Em todos os casos, a responsabilidade por cada mudança é da revista que a faz. Este plugin não dá
-orientação jurídica e não decide por você se a edição direta é permitida.
+Este plugin tem foco em ajudar as revistas que **não estão sujeitas ao GDPR**: nelas, a edição
+direta de nome, e-mail e papéis poupa gerentes e administradores do sistema do trabalho extra que os
+convites trazem, como a própria PKP apontou no [fórum da comunidade](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912).
+O gerenciador de convites continua disponível em paralelo.
 
 ### Idiomas
 
