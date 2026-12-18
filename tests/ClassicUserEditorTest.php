@@ -129,20 +129,12 @@ class ClassicUserEditorTest extends PKPTestCase
         $plugin = new ClassicUserEditorPlugin();
         $style = $plugin->getMastheadStyle([3, 5]);
 
-        $this->assertStringStartsWith('<style data-classic-user-editor>', $style);
-        $this->assertStringNotContainsString('<script', $style);
+        $this->assertStringEndsWith('{ display: none; }', $style);
+        $this->assertStringNotContainsString('<', $style);
         foreach (['#userDetailsForm', '#userRoleForm'] as $form) {
             $this->assertStringContainsString($form . ':not(:has(input[name="userGroupIds[]"][value="3"]:checked)) li:has(input[name="mastheadUserGroupIds[]"][value="3"])', $style);
             $this->assertStringContainsString($form . ':not(:has(input[name="userGroupIds[]"][value="3"]:checked, input[name="userGroupIds[]"][value="5"]:checked)) ul:has(input[name="mastheadUserGroupIds[]"])', $style);
         }
-
-        // Inserted once, right after the opening tag of the user forms only.
-        $form = '<div><form class="pkp_form" id="userDetailsForm" method="post"><p>x</p></form></div>';
-        $once = $plugin->addMastheadStyle($form, $style);
-        $this->assertSame('<div><form class="pkp_form" id="userDetailsForm" method="post">' . $style . '<p>x</p></form></div>', $once);
-        $this->assertSame($once, $plugin->addMastheadStyle($once, $style));
-        $other = '<form class="pkp_form" id="userEmailForm"></form>';
-        $this->assertSame($other, $plugin->addMastheadStyle($other, $style));
 
         // No Editorial Team role in the journal: the empty list is hidden.
         $this->assertStringContainsString('ul.checkbox_and_radiobutton:not(:has(input))', $plugin->getMastheadStyle([]));
@@ -154,7 +146,10 @@ class ClassicUserEditorTest extends PKPTestCase
         $this->assertDirectoryDoesNotExist(dirname(__DIR__) . '/js');
         $source = (string) file_get_contents(dirname(__DIR__) . '/ClassicUserEditorPlugin.php');
         $this->assertStringNotContainsString('addJavaScript', $source);
-        $this->assertStringNotContainsString('addStyleSheet', $source);
+        $this->assertStringNotContainsString('registerFilter', $source);
+        // The only style is the inline sheet registered through the template manager.
+        $this->assertSame(1, substr_count($source, '->addStyleSheet('));
+        $this->assertStringContainsString("'inline' => true", $source);
     }
 
     public function testTheTabOfThePluginIsAddedToTheUsersAndRolesPage(): void

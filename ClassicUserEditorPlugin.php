@@ -62,7 +62,9 @@ class ClassicUserEditorPlugin extends GenericPlugin
         // Append the tab at the end of the Users & Roles page.
         Hook::add('Template::Settings::access', $this->addUsersTab(...));
 
-        // "Appear on Masthead" only for the roles shown on the Editorial Team page.
+        // "Appear on Masthead" only for the roles shown on the Editorial Team page,
+        // each one only while its role is checked (style sheet of the Users & Roles page).
+        Hook::add('TemplateManager::display', $this->addMastheadStyle(...));
         foreach (self::USER_FORMS as $form) {
             Hook::add($form . '::display', $this->limitMastheadChoices(...));
             Hook::add($form . '::validate', $this->keepMastheadOfOtherRoles(...));
@@ -112,11 +114,9 @@ class ClassicUserEditorPlugin extends GenericPlugin
      * including roles the person does not have and roles that never appear on
      * the Editorial Team page (Author, Reader...).
      *
-     * Only the roles that do appear there are kept in the list, and a small
-     * style sheet (no script) shows each of them only while its role is
-     * checked under "Roles", as the 3.5 invitations ask about the masthead only
-     * for the role being given. Checking a role shows its option at once;
-     * with no such role checked the "Appear on Masthead" heading is hidden.
+     * Only the roles that do appear there are kept in the list. The style
+     * sheet of addMastheadStyle() then shows each of them only while its role
+     * is checked under "Roles".
      *
      * The hook runs inside Form::fetch(), after the form assigned its template
      * variables and before the template is rendered.
@@ -136,30 +136,34 @@ class ClassicUserEditorPlugin extends GenericPlugin
             return Hook::CONTINUE;
         }
 
-        $choices = $this->getMastheadChoices($offered, $context->getId());
-        $templateMgr->assign('defaultMastheadUserGroups', $choices);
-
-        $style = $this->getMastheadStyle(array_keys($choices));
-        $templateMgr->registerFilter(
-            'output',
-            fn (string $output) => $this->addMastheadStyle($output, $style),
-            'classicUserEditorMasthead'
-        );
+        $templateMgr->assign('defaultMastheadUserGroups', $this->getMastheadChoices($offered, $context->getId()));
 
         return Hook::CONTINUE;
     }
 
     /**
-     * Inserts the style sheet of getMastheadStyle() right after the opening
-     * tag of the user forms, once.
+     * Hook TemplateManager::display — on the Users & Roles page, where the user
+     * forms open, registers the style sheet of getMastheadStyle() through the
+     * template manager (inline, backend), as the 3.5 invitations ask about the
+     * masthead only for the role being given. No script.
+     *
+     * @param array $args [$templateMgr, &$template, &$output]
      */
-    public function addMastheadStyle(string $output, string $style): string
+    public function addMastheadStyle(string $hookName, array $args): bool
     {
-        if (str_contains($output, 'data-classic-user-editor') || !preg_match('#<form\b[^>]*\bid="(userDetailsForm|userRoleForm)"[^>]*>#', $output, $match, PREG_OFFSET_CAPTURE)) {
-            return $output;
+        [$templateMgr, $template] = $args;
+        $context = Application::get()->getRequest()->getContext();
+        if ($template !== 'management/access.tpl' || !$context) {
+            return Hook::CONTINUE;
         }
-        $at = $match[0][1] + strlen($match[0][0]);
-        return substr($output, 0, $at) . $style . substr($output, $at);
+
+        $templateMgr->addStyleSheet(
+            'classicUserEditorMasthead',
+            $this->getMastheadStyle($this->getMastheadUserGroupIds($context->getId())),
+            ['inline' => true, 'contexts' => ['backend']]
+        );
+
+        return Hook::CONTINUE;
     }
 
     /**
@@ -185,7 +189,7 @@ class ClassicUserEditorPlugin extends GenericPlugin
             $rules[] = $form . ' ul.checkbox_and_radiobutton:not(:has(input))';
         }
 
-        return '<style data-classic-user-editor>' . implode(",\n", $rules) . " { display: none; }</style>";
+        return implode(",\n", $rules) . ' { display: none; }';
     }
 
     /**
