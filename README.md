@@ -12,8 +12,12 @@ gives managers and administrators **direct editing of users** again — given na
 email and roles — as in earlier versions, **without patching the core**. The 3.5 invitation
 manager keeps working alongside it.
 
-> **Developed and maintained by [OJSBR](https://ojsbr.com).** See the
-> [Credits & authorship](#credits--authorship) section below.
+> **The user management shown by this plugin is PKP's own:** the classic user grid and user forms
+> that the [Public Knowledge Project](https://pkp.sfu.ca) built for OJS and OMP up to 3.4, still
+> shipped in pkp-lib 3.5. The plugin, **developed and maintained by [OJSBR](https://ojsbr.com)**,
+> only brings that screen back. See [Credits & authorship](#credits--authorship).
+>
+> **Before enabling it, read [Data protection: where this plugin fits](#data-protection-where-this-plugin-fits).**
 
 ## Compatibility & branches
 
@@ -93,10 +97,31 @@ administrators. Every action is still authorised by core itself
 (`Validation::getAdministrationLevel()`), which prevents, for example, a manager of one journal
 from editing an account they have no authority over.
 
-**Privacy.** Editing a name or an email directly changes someone's account without asking them —
-which is what the 3.5 invitations were designed to avoid. Enable the plugin only where your
-institution's privacy rules (GDPR, LGPD or others) allow the team to correct user records, and
-prefer the invitation manager when the person should confirm the change.
+## Data protection: where this plugin fits
+
+**Why OJS 3.5 moved to invitations.** In 3.5, PKP changed user maintenance so that the person
+confirms what is done to their own account: an invitation to take a role, a change that the person
+accepts. That design follows data protection laws such as the European Union's **GDPR**, which ask
+that people stay informed about, and in control of, the personal data and roles attached to them.
+
+**What this plugin changes.** It lets journal managers and administrators edit a user's name, email
+and roles **directly, without the person's confirmation**, as in OJS 3.4 and earlier. The person is
+not asked and, unless the team writes to them, is not told.
+
+**Where it can be used.**
+
+- **Where the GDPR does not apply** and local law does not require the person's confirmation, the
+  plugin saves the extra work the invitations bring to system administrators. PKP itself pointed
+  this out in the [community forum](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912).
+- **Where the GDPR applies** (EU and EEA journals, or journals that process data of people in the
+  EU), and **under similar laws** (Brazil's LGPD, the UK GDPR and others), the journal is the data
+  controller and must have a lawful basis for each change. Correcting an obvious error at the
+  person's own request is usually fine; changing someone's email or giving them a role without
+  telling them may not be. Check with your institution's data protection officer before enabling
+  the plugin, and keep using the invitations when the person should confirm the change.
+
+In every case, the responsibility for each change rests with the journal that makes it. This plugin
+does not give legal advice and does not decide for you whether direct editing is allowed.
 
 ## How it works (technical)
 
@@ -141,8 +166,14 @@ Tests are kept in the repository and are not part of the release package.
 
 ## Credits & authorship
 
-- **Developed and maintained by** [OJSBR](https://ojsbr.com) — original plugin.
-- Distributed under the **GNU GPL v3**.
+- **The classic user management** (the user grid `grid.settings.user.UserGridHandler`, the user
+  and roles forms `UserDetailsForm` and `UserRoleForm`, and their templates) **is the work of the
+  [Public Knowledge Project](https://pkp.sfu.ca) and the OJS/OMP contributors**. It was the user
+  screen of OJS and OMP up to 3.4 and is still shipped in pkp-lib 3.5. This plugin only displays it
+  again and adjusts two details around it (the *Roles* column and the *Appear on Masthead* list).
+- **Plugin developed and maintained by** [OJSBR](https://ojsbr.com).
+- Thanks to the PKP team for encouraging its submission to the Plugin Gallery
+  ([issue #1](../../issues/1), [forum](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912)).
 
 ## AI use
 
@@ -156,7 +187,8 @@ are working against. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
-Distributed under the **GNU GPL v3**. See [`LICENSE`](LICENSE) and `docs/COPYING`.
+Distributed under the **GNU GPL v3**, the same license as OJS, OMP and pkp-lib, whose classic user
+management this plugin displays. See [`LICENSE`](LICENSE) and `docs/COPYING`.
 
 ---
 
@@ -167,8 +199,12 @@ devolve ao gerente e ao administrador a **edição direta de usuários** — nom
 papéis — como nas versões anteriores, **sem alterar o núcleo**. O gerenciador de convites do 3.5
 continua funcionando em paralelo.
 
-> **Desenvolvido e mantido pela [OJSBR](https://ojsbr.com).** Veja a seção
-> [Créditos e autoria](#créditos-e-autoria) abaixo.
+> **A gestão de usuários que este plugin mostra é da própria PKP:** a grade e os formulários
+> clássicos de usuário que o [Public Knowledge Project](https://pkp.sfu.ca) criou para o OJS e o
+> OMP até a versão 3.4, e que continuam no pkp-lib 3.5. O plugin, **desenvolvido e mantido pela
+> [OJSBR](https://ojsbr.com)**, apenas traz essa tela de volta. Veja [Créditos e autoria](#créditos-e-autoria).
+>
+> **Antes de ativar, leia [Proteção de dados: onde este plugin cabe](#proteção-de-dados-onde-este-plugin-cabe).**
 
 ### Compatibilidade e branches
 
@@ -246,10 +282,31 @@ Usuários e Papéis**. Não há nada para configurar.
 A aba só existe na página Usuários e Papéis, acessível a gerentes da revista e administradores.
 Cada ação continua validada pelo próprio núcleo (`Validation::getAdministrationLevel()`).
 
-**Privacidade.** Editar nome ou e-mail diretamente muda a conta de alguém sem pedir a confirmação da
-pessoa, que é o que os convites do 3.5 passaram a exigir. Ative o plugin só onde as regras de
-privacidade da instituição (LGPD, GDPR ou outras) permitem que a equipe corrija cadastros, e prefira
-o convite quando a pessoa deve confirmar a mudança.
+### Proteção de dados: onde este plugin cabe
+
+**Por que o OJS 3.5 passou a usar convites.** No 3.5, a PKP mudou a manutenção de usuários para que a
+própria pessoa confirme o que é feito na conta dela: o convite para assumir um papel, a mudança que
+ela aceita. Esse desenho segue leis de proteção de dados como o **GDPR** da União Europeia, que pedem
+que a pessoa saiba e tenha controle sobre os dados pessoais e os papéis ligados a ela.
+
+**O que este plugin muda.** Ele permite que gerentes e administradores editem nome, e-mail e papéis
+de um usuário **diretamente, sem a confirmação da pessoa**, como no OJS 3.4 e anteriores. A pessoa
+não é consultada e, se a equipe não escrever a ela, também não é avisada.
+
+**Onde pode ser usado.**
+
+- **Onde o GDPR não se aplica** e a lei local não exige a confirmação da pessoa, o plugin poupa o
+  trabalho extra que os convites trazem aos administradores do sistema. A própria PKP apontou isso no
+  [fórum da comunidade](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912).
+- **Onde o GDPR se aplica** (revistas da União Europeia e do Espaço Econômico Europeu, ou que tratam
+  dados de pessoas na UE), e **sob leis parecidas** (a LGPD no Brasil, o UK GDPR e outras), a
+  revista é a controladora dos dados e precisa de base legal para cada mudança. Corrigir um erro
+  evidente a pedido da própria pessoa costuma ser tranquilo; trocar o e-mail de alguém ou dar um papel
+  sem avisar pode não ser. Consulte o encarregado de dados (DPO) da instituição antes de ativar o
+  plugin e continue usando os convites quando a pessoa deve confirmar a mudança.
+
+Em todos os casos, a responsabilidade por cada mudança é da revista que a faz. Este plugin não dá
+orientação jurídica e não decide por você se a edição direta é permitida.
 
 ### Idiomas
 
@@ -277,8 +334,15 @@ Os testes ficam no repositório e não fazem parte do pacote da release.
 
 ### Créditos e autoria
 
-- **Desenvolvido e mantido pela** [OJSBR](https://ojsbr.com) — plugin autoral.
-- Distribuído sob a **GNU GPL v3**.
+- **A gestão clássica de usuários** (a grade de usuários `grid.settings.user.UserGridHandler`, os
+  formulários de usuário e de papéis `UserDetailsForm` e `UserRoleForm`, e seus templates) **é
+  trabalho do [Public Knowledge Project](https://pkp.sfu.ca) e dos colaboradores do OJS/OMP**. Foi a
+  tela de usuários do OJS e do OMP até a versão 3.4 e continua no pkp-lib 3.5. Este plugin apenas a
+  exibe de novo e ajusta dois detalhes em volta dela (a coluna *Papéis* e a lista *Aparecer no
+  expediente*).
+- **Plugin desenvolvido e mantido pela** [OJSBR](https://ojsbr.com).
+- Agradecemos à equipe da PKP pelo incentivo para submetê-lo à galeria de plugins
+  ([issue #1](../../issues/1), [fórum](https://forum.pkp.sfu.ca/t/ojs-3-5-journal-manager-access-to-user-invitation-over-ride-feature/98912)).
 
 ### Uso de IA
 
@@ -287,4 +351,5 @@ pelas releases publicadas.
 
 ### Licença
 
-Distribuído sob a **GNU GPL v3**. Veja [`LICENSE`](LICENSE) e `docs/COPYING`.
+Distribuído sob a **GNU GPL v3**, a mesma licença do OJS, do OMP e do pkp-lib, cuja gestão clássica de
+usuários este plugin exibe. Veja [`LICENSE`](LICENSE) e `docs/COPYING`.
