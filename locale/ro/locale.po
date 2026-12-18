@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Editare directă a utilizatorilor deja înregistrați în această revistă: prenume, nume, e-mail, roluri, precum și dezactivarea, eliminarea, trimiterea de e-mailuri și fuzionarea conturilor. Pentru a adăuga o persoană nouă sau a-i cere confirmarea, folosiți managerul de invitații din fila Utilizatori."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rol"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Afișează pe pagina echipei editoriale"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Alegeți rolurile acestei persoane în revistă. În coloana din dreapta, stabiliți dacă trebuie să apară pe pagina publică a echipei editoriale cu acel rol — implicit nu apare."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Acest rol nu apare pe pagina echipei editoriale. Acest lucru se stabilește pe rol în fila Roluri; recenzenții sunt listați după recenziile finalizate, nu după rol."

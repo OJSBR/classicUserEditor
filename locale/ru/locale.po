@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Прямое редактирование пользователей, уже зарегистрированных в этом журнале: имя, фамилия, электронная почта, роли, а также отключение, удаление, отправка писем и объединение учётных записей. Чтобы добавить нового человека или попросить его подтвердить, используйте менеджер приглашений на вкладке «Пользователи»."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Роль"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Показывать на странице редакционной коллегии"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Выберите роли этого человека в журнале. В столбце справа укажите, должен ли он отображаться на публичной странице редакционной коллегии в этой роли — по умолчанию нет."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Эта роль не отображается на странице редакционной коллегии. Это задаётся для каждой роли на вкладке «Роли»; рецензенты перечисляются по завершённым рецензиям, а не по роли."

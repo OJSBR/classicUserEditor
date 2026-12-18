@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Penyuntingan langsung pengguna yang sudah terdaftar di jurnal ini: nama depan, nama belakang, surel, peran, serta menonaktifkan, menghapus, mengirim surel, dan menggabungkan akun. Untuk menambahkan orang baru atau meminta konfirmasi, gunakan pengelola undangan pada tab Pengguna."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Peran"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Tampilkan di halaman Tim Editorial"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Pilih peran orang ini di jurnal. Pada kolom di sebelah kanan, tentukan apakah dia harus muncul di halaman Tim Editorial publik dengan peran tersebut — secara bawaan tidak."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Peran ini tidak muncul di halaman Tim Editorial. Itu diatur per peran pada tab Peran; penelaah didaftar berdasarkan telaah yang telah diselesaikan, bukan berdasarkan perannya."

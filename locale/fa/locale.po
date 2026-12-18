@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "ویرایش مستقیم کاربرانی که پیش‌تر در این نشریه ثبت شده‌اند: نام، نام خانوادگی، ایمیل، نقش‌ها و نیز غیرفعال‌سازی، حذف، ارسال ایمیل و ادغام حساب‌ها. برای افزودن فرد تازه یا درخواست تأیید از او، از مدیر دعوت‌ها در زبانهٔ کاربران استفاده کنید."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "نقش"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "نمایش در صفحهٔ هیئت تحریریه"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "نقش‌های این فرد را در نشریه انتخاب کنید. در ستون سمت راست تعیین کنید که آیا با آن نقش در صفحهٔ عمومی هیئت تحریریه نمایش داده شود — به‌طور پیش‌فرض نمایش داده نمی‌شود."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "این نقش در صفحهٔ هیئت تحریریه نمایش داده نمی‌شود. این تنظیم برای هر نقش در زبانهٔ نقش‌ها انجام می‌شود؛ داوران بر پایهٔ داوری‌های انجام‌شده فهرست می‌شوند، نه بر پایهٔ نقششان."

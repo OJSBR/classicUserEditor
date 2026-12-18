@@ -19,18 +19,3 @@ msgstr "Editar persoas usuarias (clásico)"
 
 msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Edición directa das persoas usuarias xa rexistradas nesta revista: nome, apelidos, correo electrónico, roles, así como desactivar, eliminar, enviar correos e fusionar contas. Para engadir alguén novo ou pedirlle que confirme, use o xestor de convites da lapela Usuarios."
-
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rol"
-
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Amosar na páxina do equipo editorial"
-
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Escolla os roles desta persoa na revista. Na columna da dereita, indique se debe aparecer na páxina pública do equipo editorial con ese rol — de forma predeterminada non aparece."
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Este rol non aparece na páxina do equipo editorial. Isto configúrase por rol na lapela Roles; as persoas revisoras lístanse polas revisións completadas, non polo seu rol."

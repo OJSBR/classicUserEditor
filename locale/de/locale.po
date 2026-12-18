@@ -21,18 +21,3 @@ msgstr "Benutzer/innen bearbeiten (klassisch)"
 
 msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Direkte Bearbeitung der in dieser Zeitschrift bereits registrierten Benutzer/innen: Vorname, Nachname, E-Mail, Rollen sowie Deaktivieren, Entfernen, E-Mail senden und Konten zusammenführen. Um jemanden neu aufzunehmen oder eine Bestätigung anzufordern, nutzen Sie die Einladungsverwaltung im Reiter Benutzer/innen."
-
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rolle"
-
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Auf der Seite Redaktionsteam anzeigen"
-
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Wählen Sie die Rollen dieser Person in der Zeitschrift aus. In der rechten Spalte legen Sie fest, ob sie in dieser Rolle auf der öffentlichen Seite Redaktionsteam erscheinen soll — standardmäßig erscheint sie nicht."
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Diese Rolle erscheint nicht auf der Seite Redaktionsteam. Das wird pro Rolle im Reiter Rollen festgelegt; Gutachter/innen werden nach abgeschlossenen Gutachten gelistet, nicht nach ihrer Rolle."

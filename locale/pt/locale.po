@@ -21,18 +21,3 @@ msgstr "Editar utilizadores (clássico)"
 
 msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Edição direta dos utilizadores já registados nesta revista: nome, apelido, e-mail, papéis, além de desativar, remover, enviar e-mail e unir contas. Para incluir alguém novo ou pedir a confirmação da pessoa, utilize o gestor de convites no separador Utilizadores."
-
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Papel"
-
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Mostrar na Equipa Editorial"
-
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Assinale os papéis desta pessoa na revista. Na coluna à direita, escolha se ela deve aparecer na página pública Equipa Editorial nesse papel — por predefinição, não aparece."
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Este papel não aparece na página Equipa Editorial. Isto é definido papel a papel no separador Papéis; os revisores são listados pelas revisões concluídas, não pelo papel."

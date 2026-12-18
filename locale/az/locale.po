@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Bu jurnalda artıq qeydiyyatdan keçmiş istifadəçilərin birbaşa redaktəsi: ad, soyad, e-poçt, rollar, həmçinin hesabların deaktivləşdirilməsi, silinməsi, e-poçt göndərilməsi və birləşdirilməsi. Yeni şəxs əlavə etmək və ya təsdiq istəmək üçün İstifadəçilər sekmesindəki dəvət menecerindən istifadə edin."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rol"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Redaksiya heyəti səhifəsində göstər"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Bu şəxsin jurnaldakı rollarını seçin. Sağdakı sütunda isə həmin rolla açıq Redaksiya heyəti səhifəsində görünüb-görünməyəcəyini seçin — standart olaraq görünmür."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Bu rol Redaksiya heyəti səhifəsində görünmür. Bu, hər rol üçün Rollar sekmesində təyin edilir; rəyçilər isə roluna görə deyil, tamamladıqları rəylərə görə siyahıya alınır."

@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Այս ամսագրում արդեն գրանցված օգտվողների ուղիղ խմբագրում՝ անուն, ազգանուն, էլ. փոստ, դերեր, ինչպես նաև հաշիվների անջատում, հեռացում, նամակ ուղարկում և միավորում։ Նոր անձ ավելացնելու կամ հաստատում խնդրելու համար օգտագործեք «Օգտվողներ» ներդիրի հրավերների կառավարիչը։"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Դեր"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Ցուցադրել խմբագրական կազմի էջում"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Ընտրեք այս անձի դերերը ամսագրում։ Աջ սյունակում նշեք՝ արդյոք նա պետք է հայտնվի հանրային խմբագրական կազմի էջում այդ դերով. կանխադրված՝ ոչ։"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Այս դերը չի հայտնվում խմբագրական կազմի էջում։ Դա սահմանվում է յուրաքանչյուր դերի համար «Դերեր» ներդիրում. գրախոսները նշվում են ըստ ավարտված գրախոսությունների, ոչ թե ըստ դերի։"

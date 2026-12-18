@@ -21,18 +21,3 @@ msgstr "Modifica utenti (classica)"
 
 msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Modifica diretta degli utenti già registrati in questa rivista: nome, cognome, e-mail, ruoli, oltre a disabilitare, rimuovere, inviare e-mail e unire account. Per aggiungere una persona nuova o chiederne la conferma, usa il gestore degli inviti nella scheda Utenti."
-
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Ruolo"
-
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Mostrare nella pagina Comitato editoriale"
-
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Seleziona i ruoli di questa persona nella rivista. Nella colonna a destra scegli se deve comparire nella pagina pubblica Comitato editoriale con quel ruolo — per impostazione predefinita non compare."
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Questo ruolo non compare nella pagina Comitato editoriale. Si imposta ruolo per ruolo nella scheda Ruoli; i revisori sono elencati in base alle revisioni concluse, non al ruolo."

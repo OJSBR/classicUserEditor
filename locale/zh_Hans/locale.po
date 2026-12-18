@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "直接编辑本期刊中已注册的用户：名、姓、电子邮箱、角色，以及停用、移除、发邮件和合并账号。若要添加新成员或请对方确认，请使用“用户”选项卡中的邀请管理。"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "角色"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "在编辑团队页面显示"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "选择此人在本期刊中的角色。在右侧列中选择是否以该角色显示在公开的编辑团队页面上——默认不显示。"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "该角色不会出现在编辑团队页面。是否显示在“角色”选项卡中按角色设置；审稿人按已完成的审稿列出，而非按角色。"

@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Aldizkari honetan dagoeneko erregistratuta dauden erabiltzaileak zuzenean editatzea: izena, abizena, helbide elektronikoa, rolak, baita kontuak desgaitzea, kentzea, mezuak bidaltzea eta batzea ere. Norbait berria gehitzeko edo berrespena eskatzeko, erabili Erabiltzaileak fitxako gonbidapenen kudeatzailea."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rola"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Erakutsi erredakzio taldearen orrian"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Aukeratu pertsona honen rolak aldizkarian. Eskuineko zutabean, hautatu rol horrekin erredakzio taldearen orri publikoan agertu behar duen — lehenetsita ez da agertzen."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Rol hau ez da erredakzio taldearen orrian agertzen. Hori rol bakoitzeko Rolak fitxan ezartzen da; ebaluatzaileak amaitutako ebaluazioen arabera zerrendatzen dira, ez rolaren arabera."

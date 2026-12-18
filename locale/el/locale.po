@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Άμεση επεξεργασία των χρηστών που είναι ήδη εγγεγραμμένοι σε αυτό το περιοδικό: όνομα, επώνυμο, email, ρόλοι, καθώς και απενεργοποίηση, αφαίρεση, αποστολή email και συγχώνευση λογαριασμών. Για να προσθέσετε κάποιον νέο ή να του ζητήσετε επιβεβαίωση, χρησιμοποιήστε τη διαχείριση προσκλήσεων στην καρτέλα Χρήστες."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Ρόλος"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Εμφάνιση στη σελίδα της συντακτικής ομάδας"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Επιλέξτε τους ρόλους αυτού του ατόμου στο περιοδικό. Στη στήλη δεξιά, επιλέξτε αν θα εμφανίζεται στη δημόσια σελίδα της συντακτικής ομάδας με τον ρόλο αυτό — από προεπιλογή δεν εμφανίζεται."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Αυτός ο ρόλος δεν εμφανίζεται στη σελίδα της συντακτικής ομάδας. Αυτό ορίζεται ανά ρόλο στην καρτέλα Ρόλοι· οι αξιολογητές παρατίθενται με βάση τις ολοκληρωμένες αξιολογήσεις τους, όχι τον ρόλο τους."

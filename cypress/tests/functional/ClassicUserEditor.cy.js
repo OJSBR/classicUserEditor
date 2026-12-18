@@ -149,7 +149,7 @@ describe('Classic User Editor plugin', function() {
 		});
 	});
 
-	(editableUserId && editableUserName ? it : it.skip)('Opens the classic form with the roles in one table and autofill blocked', function() {
+	(editableUserId && editableUserName ? it : it.skip)('Opens the classic form with Appear on Masthead only for the Editorial Team roles', function() {
 		login(adminUser, adminPassword);
 		openUsersTab();
 		// OJS never lets an administrator edit another administrator, so the user to open is
@@ -167,23 +167,16 @@ describe('Classic User Editor plugin', function() {
 		cy.get('#userDetailsForm', {timeout: 60000}).should('exist');
 		waitJQuery();
 
-		// The roles and the Editorial Team choice in a single table, with the core checkboxes.
-		cy.get('#userDetailsForm table.classicUserEditorRoles').should('have.length', 1);
-		cy.get('#userDetailsForm table.classicUserEditorRoles input[name="userGroupIds[]"]').should('have.length.at.least', 1);
-		cy.get('#userDetailsForm table.classicUserEditorRoles thead th').should('have.length', 2);
-		// A role that is not assigned cannot be put on the Editorial Team page.
-		cy.get('#userDetailsForm table.classicUserEditorRoles tr').each(($tr) => {
-			const role = $tr.find('input[name="userGroupIds[]"]');
-			const masthead = $tr.find('input[name="mastheadUserGroupIds[]"]');
-			if (role.length && masthead.length && !role.is(':checked')) {
-				expect(masthead.is(':disabled'), 'masthead checkbox of an unassigned role').to.eq(true);
-			}
+		// The core form, untouched by any script of the plugin.
+		cy.get('script[src*="classicUserEditor"]').should('not.exist');
+		cy.get('#userDetailsForm input[name="userGroupIds[]"]').should('have.length.at.least', 2);
+		// "Appear on Masthead" lists only the roles shown on the Editorial Team page: Author and
+		// Reader never are, so the list is shorter than the list of roles.
+		cy.get('#userDetailsForm input[name="userGroupIds[]"]').its('length').then((roles) => {
+			cy.get('#userDetailsForm input[name="mastheadUserGroupIds[]"]').its('length').should('be.lessThan', roles);
 		});
-
-		// Autofill is blocked, so the logged-in person's data is not written into someone else's profile.
-		cy.get('#userDetailsForm input[name="email"]').should('have.attr', 'autocomplete').and('not.eq', 'email');
-		cy.get('#userDetailsForm input[name="email"]').should('have.attr', 'readonly');
-		cy.get('#userDetailsForm input[name="email"]').focus().should('not.have.attr', 'readonly');
+		// Reviewers are listed by their completed reviews, never by role.
+		cy.get('#userDetailsForm input[name="mastheadUserGroupIds[]"]:disabled').should('not.exist');
 
 		// Closed without saving.
 		cy.get('#userDetailsForm button:contains("Cancel"), #userDetailsForm a:contains("Cancel"), .pkp_modal .close, .pkp_modal button.ui-dialog-titlebar-close').first().click({force: true});

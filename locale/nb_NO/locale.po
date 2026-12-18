@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Direkte redigering av brukerne som allerede er registrert i dette tidsskriftet: fornavn, etternavn, e-post, roller, samt deaktivering, fjerning, e-postutsending og sammenslåing av kontoer. For å legge til en ny person eller be vedkommende bekrefte, bruk invitasjonsbehandlingen under fanen Brukere."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rolle"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Vis på siden for redaksjonen"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Velg denne personens roller i tidsskriftet. I kolonnen til høyre velger du om vedkommende skal vises på den offentlige siden for redaksjonen i den rollen – som standard gjør de ikke det."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Denne rollen vises ikke på siden for redaksjonen. Det angis per rolle under fanen Roller; fagfeller listes ut fra fullførte vurderinger, ikke ut fra rollen."

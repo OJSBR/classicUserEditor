@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Директно уредување на корисниците што веќе се регистрирани во ова списание: име, презиме, е-пошта, улоги, како и оневозможување, отстранување, испраќање е-пошта и спојување сметки. За да додадете нова личност или да побарате потврда, користете го управувачот со покани во картичката Корисници."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Улога"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Прикажи на страницата на уредувачкиот тим"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Изберете ги улогите на оваа личност во списанието. Во колоната десно изберете дали треба да се појавува на јавната страница на уредувачкиот тим со таа улога — стандардно не се појавува."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Оваа улога не се појавува на страницата на уредувачкиот тим. Тоа се поставува по улога во картичката Улоги; рецензентите се наведуваат според завршените рецензии, а не според улогата."

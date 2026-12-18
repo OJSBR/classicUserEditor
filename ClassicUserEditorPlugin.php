@@ -12,16 +12,22 @@
  *        name, family name, email and roles) by adding a tab with the classic
  *        user grid to Settings > Users & Roles. The OJS 3.5 invitation manager
  *        keeps working alongside it.
+ *
+ *        Everything runs on the server, through core hooks: no core file and
+ *        no core template is replaced, and no script is added to the page.
  */
 
 namespace APP\plugins\generic\classicUserEditor;
 
 use APP\core\Application;
 use APP\plugins\generic\classicUserEditor\controllers\grid\ClassicUserGridHandler;
+use APP\template\TemplateManager;
+use PKP\controllers\grid\settings\user\form\UserForm;
 use PKP\core\PKPApplication;
 use PKP\plugins\GenericPlugin;
 use PKP\plugins\Hook;
 use PKP\security\Role;
+use PKP\userGroup\relationships\UserUserGroup;
 use PKP\userGroup\UserGroup;
 
 class ClassicUserEditorPlugin extends GenericPlugin
@@ -33,8 +39,11 @@ class ClassicUserEditorPlugin extends GenericPlugin
      */
     public const USER_GRID_COMPONENT = 'plugins.generic.classicUserEditor.controllers.grid.ClassicUserGridHandler';
 
-    /** The Settings > Users & Roles page. */
-    public const ACCESS_PAGE_TEMPLATE = 'management/access.tpl';
+    /**
+     * The core forms that hold the "Appear on Masthead" checkboxes: the user
+     * form and the roles form shown after a user is created.
+     */
+    public const USER_FORMS = ['userdetailsform', 'userroleform'];
 
     /**
      * @copydoc Plugin::register()
@@ -53,8 +62,11 @@ class ClassicUserEditorPlugin extends GenericPlugin
         // Append the tab at the end of the Users & Roles page.
         Hook::add('Template::Settings::access', $this->addUsersTab(...));
 
-        // Roles and Editorial Team in a single table, in the classic form.
-        Hook::add('TemplateManager::display', $this->addAccessPageAssets(...));
+        // "Appear on Masthead" only for the roles shown on the Editorial Team page.
+        foreach (self::USER_FORMS as $form) {
+            Hook::add($form . '::display', $this->limitMastheadChoices(...));
+            Hook::add($form . '::validate', $this->keepMastheadOfOtherRoles(...));
+        }
 
         // Serve the grid the tab asks for.
         Hook::add('LoadComponentHandler', $this->setupGridHandler(...));
@@ -95,54 +107,57 @@ class ClassicUserEditorPlugin extends GenericPlugin
     }
 
     /**
-     * Hook TemplateManager::display — publishes the CSS and JS that rearrange
-     * the roles of the classic form on the Users & Roles page (the form opens
-     * in a modal inside it). The list of roles that may appear on the Editorial
-     * Team page is computed here, server-side, with the same query that builds
-     * the public page.
+     * Hooks userdetailsform::display and userroleform::display — the core form
+     * lists every role of the journal under "Appear on Masthead", including
+     * roles that never appear on the Editorial Team page (Author, Reader...).
+     * Only the roles that do appear there are kept in the list.
      *
-     * @param array $args [$templateMgr, &$template, &$output]
+     * The hook runs inside Form::fetch(), after the form assigned its template
+     * variables and before the template is rendered.
+     *
+     * @param array $args [$form, &$output]
      */
-    public function addAccessPageAssets(string $hookName, array $args): bool
+    public function limitMastheadChoices(string $hookName, array $args): bool
     {
-        $templateMgr = $args[0];
-        $template = $args[1];
-
-        if ($template !== self::ACCESS_PAGE_TEMPLATE) {
+        $context = Application::get()->getRequest()->getContext();
+        if (!$context || !($args[0] instanceof UserForm)) {
             return Hook::CONTINUE;
         }
 
-        $request = Application::get()->getRequest();
-        $context = $request->getContext();
-        if (!$context) {
+        $templateMgr = TemplateManager::getManager(Application::get()->getRequest());
+        $offered = $templateMgr->getTemplateVars('defaultMastheadUserGroups');
+        if (!is_array($offered)) {
             return Hook::CONTINUE;
         }
 
-        $settings = [
-            'mastheadUserGroupIds' => $this->getMastheadUserGroupIds($context->getId()),
-            'roleColumn' => __('plugins.generic.classicUserEditor.roles.column.role'),
-            'mastheadColumn' => __('plugins.generic.classicUserEditor.roles.column.masthead'),
-            'notEligible' => __('plugins.generic.classicUserEditor.roles.notEligible'),
-            'notEligibleTitle' => __('plugins.generic.classicUserEditor.roles.notEligible.description'),
-            'hint' => __('plugins.generic.classicUserEditor.roles.hint'),
-        ];
+        $templateMgr->assign('defaultMastheadUserGroups', $this->getMastheadChoices($offered, $context->getId()));
 
-        $baseUrl = $request->getBaseUrl() . '/' . $this->getPluginPath();
+        return Hook::CONTINUE;
+    }
 
-        $templateMgr->addStyleSheet(
-            'classicUserEditorUserForm',
-            "{$baseUrl}/styles/userForm.css",
-            ['contexts' => ['backend']]
-        );
-        $templateMgr->addJavaScript(
-            'classicUserEditorConfig',
-            'window.classicUserEditorConfig = ' . json_encode($settings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ';',
-            ['inline' => true, 'contexts' => ['backend']]
-        );
-        $templateMgr->addJavaScript(
-            'classicUserEditorUserForm',
-            "{$baseUrl}/js/userForm.js",
-            ['contexts' => ['backend']]
+    /**
+     * Hooks userdetailsform::validate and userroleform::validate — runs after
+     * the submitted values were read and before they are saved.
+     *
+     * The roles left out of the list by limitMastheadChoices() submit no
+     * checkbox, and the core form would save them as "not on the masthead".
+     * They are submitted here exactly as the untouched core checkbox would
+     * have been: the value the assignment already has, or "on the masthead"
+     * (core's default) for a role being assigned now.
+     *
+     * @param array $args [$form, &$value]
+     */
+    public function keepMastheadOfOtherRoles(string $hookName, array $args): bool
+    {
+        $form = $args[0];
+        $context = Application::get()->getRequest()->getContext();
+        if (!$context || !($form instanceof UserForm) || !$form->userId || !$form->getData('userGroupIds')) {
+            return Hook::CONTINUE;
+        }
+
+        $form->setData(
+            'mastheadUserGroupIds',
+            $this->getMastheadToSubmit($context->getId(), (int) $form->userId, (array) ($form->getData('mastheadUserGroupIds') ?? []))
         );
 
         return Hook::CONTINUE;
@@ -183,6 +198,50 @@ class ClassicUserEditorPlugin extends GenericPlugin
             ->map(fn (UserGroup $userGroup) => (int) $userGroup->id)
             ->values()
             ->all();
+    }
+
+    /**
+     * The "Appear on Masthead" choices of the core form ([user group id =>
+     * name]) restricted to the roles shown on the Editorial Team page.
+     *
+     * @param array<int,string> $offered
+     *
+     * @return array<int,string>
+     */
+    public function getMastheadChoices(array $offered, int $contextId): array
+    {
+        return array_intersect_key($offered, array_flip($this->getMastheadUserGroupIds($contextId)));
+    }
+
+    /**
+     * The masthead user group ids to save for a user: the ones submitted, plus
+     * the roles that were not offered (see getMastheadChoices()) whose
+     * assignment is not already off the masthead — what their untouched core
+     * checkbox would have submitted.
+     *
+     * @param int[] $submitted
+     *
+     * @return int[]
+     */
+    public function getMastheadToSubmit(int $contextId, int $userId, array $submitted): array
+    {
+        $otherUserGroupIds = UserGroup::withContextIds([$contextId])->get()
+            ->map(fn (UserGroup $userGroup) => (int) $userGroup->id)
+            ->diff($this->getMastheadUserGroupIds($contextId))
+            ->all();
+
+        $offUserGroupIds = UserUserGroup::query()
+            ->withUserId($userId)
+            ->withActive()
+            ->withMastheadOff()
+            ->get()
+            ->map(fn (UserUserGroup $userUserGroup) => (int) $userUserGroup->userGroupId)
+            ->all();
+
+        return array_values(array_unique(array_merge(
+            array_map('intval', $submitted),
+            array_values(array_diff($otherUserGroupIds, $offUserGroupIds))
+        )));
     }
 
     /**

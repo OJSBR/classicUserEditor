@@ -21,18 +21,3 @@ msgstr "Editar usuarios/as (clásico)"
 
 msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Edición directa de los usuarios/as ya registrados en esta revista: nombre, apellidos, correo electrónico, roles, además de deshabilitar, eliminar, enviar correo y fusionar cuentas. Para incorporar a alguien nuevo o pedir la confirmación de la persona, use el gestor de invitaciones en la pestaña Usuarios/as."
-
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rol"
-
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Mostrar en la página Equipo Editorial"
-
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Marque los roles de esta persona en la revista. En la columna de la derecha, elija si debe aparecer en la página pública Equipo Editorial con ese rol — de forma predeterminada, no aparece."
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
-
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Este rol no aparece en la página Equipo Editorial. Eso se define rol por rol en la pestaña Roles; los revisores/as se listan por las revisiones completadas, no por el rol."

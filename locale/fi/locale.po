@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Tässä lehdessä jo rekisteröityneiden käyttäjien suora muokkaus: etunimi, sukunimi, sähköposti, roolit sekä tilien poistaminen käytöstä, poistaminen, sähköpostitus ja yhdistäminen. Uuden henkilön lisäämiseen tai vahvistuksen pyytämiseen käytä Käyttäjät-välilehden kutsujen hallintaa."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rooli"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Näytä toimituskunnan sivulla"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Valitse tämän henkilön roolit lehdessä. Oikeanpuoleisessa sarakkeessa valitse, näkyykö hän kyseisessä roolissa julkisella toimituskunnan sivulla — oletuksena ei näy."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Tämä rooli ei näy toimituskunnan sivulla. Se määritetään roolikohtaisesti Roolit-välilehdellä; arvioijat luetellaan tehtyjen arvioiden, ei roolin perusteella."

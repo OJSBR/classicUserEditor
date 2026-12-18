@@ -72,23 +72,69 @@ class ClassicUserEditorTest extends PKPTestCase
         $this->assertSame([], array_intersect($offered, $reviewerIds));
     }
 
-    public function testTheScriptOnlyRearrangesTheCoreFormAndCreatesNoField(): void
+    public function testAppearOnMastheadKeepsOnlyTheEditorialTeamRoles(): void
     {
-        $script = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents(dirname(__DIR__) . '/js/userForm.js'));
+        $contextId = (int) UserGroup::query()->whereNotNull('context_id')->value('context_id');
+        if (!$contextId) {
+            $this->markTestSkipped('The installation has no journal with user groups.');
+        }
 
-        // It works on the core form only.
-        $this->assertStringContainsString("querySelectorAll('#userDetailsForm')", $script);
-        // The checkboxes of the core form are moved, never rebuilt: what is submitted stays the same.
-        $this->assertStringContainsString("form.querySelectorAll('input[name=\"userGroupIds[]\"]')", $script);
-        $this->assertStringContainsString("form.querySelectorAll('input[name=\"mastheadUserGroupIds[]\"]')", $script);
-        $this->assertStringNotContainsString("createElement('input')", $script);
-        // A failure leaves the core form usable.
-        $this->assertStringContainsString('catch (e)', $script);
+        $plugin = new ClassicUserEditorPlugin();
+        // What the core form offers: every role of the journal.
+        $offered = UserGroup::withContextIds([$contextId])->get()
+            ->mapWithKeys(fn (UserGroup $userGroup) => [(int) $userGroup->id => 'role ' . $userGroup->id])
+            ->all();
+
+        $choices = $plugin->getMastheadChoices($offered, $contextId);
+        $this->assertEqualsCanonicalizing($plugin->getMastheadUserGroupIds($contextId), array_keys($choices));
+        // Names and ids are kept as the core form assigned them.
+        foreach ($choices as $id => $name) {
+            $this->assertSame($offered[$id], $name);
+        }
+    }
+
+    public function testRolesLeftOutOfTheListKeepWhatTheCoreFormWouldSave(): void
+    {
+        $contextId = (int) UserGroup::query()->whereNotNull('context_id')->value('context_id');
+        if (!$contextId) {
+            $this->markTestSkipped('The installation has no journal with user groups.');
+        }
+
+        $plugin = new ClassicUserEditorPlugin();
+        $eligible = $plugin->getMastheadUserGroupIds($contextId);
+        $others = UserGroup::withContextIds([$contextId])->get()
+            ->map(fn (UserGroup $userGroup) => (int) $userGroup->id)
+            ->diff($eligible)->values()->all();
+
+        // A user with no assignment: every role left out of the list counts as
+        // "on the masthead", core's default for a role assigned now.
+        $nobody = 2147483000;
+        $saved = $plugin->getMastheadToSubmit($contextId, $nobody, []);
+        sort($saved);
+        $expected = $others;
+        sort($expected);
+        $this->assertSame($expected, $saved);
+
+        // What was ticked in the list is kept, once.
+        $ticked = array_slice($eligible, 0, 1);
+        $saved = $plugin->getMastheadToSubmit($contextId, $nobody, array_merge($ticked, $ticked));
+        $this->assertSame(count($saved), count(array_unique($saved)));
+        $this->assertSame([], array_diff($ticked, $saved));
+        // A role of the list that was not ticked is not added.
+        $this->assertSame([], array_intersect(array_diff($eligible, $ticked), $saved));
+    }
+
+    public function testTheCoreFormsAreHookedAndNoScriptIsShipped(): void
+    {
+        $this->assertSame(['userdetailsform', 'userroleform'], ClassicUserEditorPlugin::USER_FORMS);
+        $this->assertDirectoryDoesNotExist(dirname(__DIR__) . '/js');
+        $source = (string) file_get_contents(dirname(__DIR__) . '/ClassicUserEditorPlugin.php');
+        $this->assertStringNotContainsString('addJavaScript', $source);
+        $this->assertStringNotContainsString('addStyleSheet', $source);
     }
 
     public function testTheTabOfThePluginIsAddedToTheUsersAndRolesPage(): void
     {
-        $this->assertSame('management/access.tpl', ClassicUserEditorPlugin::ACCESS_PAGE_TEMPLATE);
         $template = (string) file_get_contents(dirname(__DIR__) . '/templates/accessTab.tpl');
         // The hook is called inside <tabs>, so the output has to be a complete <tab>.
         $this->assertStringStartsWith('{**', $template);

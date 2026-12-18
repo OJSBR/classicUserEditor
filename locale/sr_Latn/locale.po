@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Direktno uređivanje korisnika koji su već registrovani u ovom časopisu: ime, prezime, e-adresa, uloge, kao i onemogućavanje, uklanjanje, slanje e-poruka i spajanje naloga. Da biste dodali novu osobu ili zatražili potvrdu, koristite upravljač pozivnica u kartici Korisnici."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Uloga"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Prikaži na stranici uredništva"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Izaberite uloge ove osobe u časopisu. U koloni desno odredite da li treba da se pojavi na javnoj stranici uredništva u toj ulozi — podrazumevano se ne pojavljuje."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Ova uloga se ne pojavljuje na stranici uredništva. To se podešava po ulozi u kartici Uloge; recenzenti se navode prema završenim recenzijama, a ne prema ulozi."

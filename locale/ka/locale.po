@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "ამ ჟურნალში უკვე რეგისტრირებული მომხმარებლების პირდაპირი რედაქტირება: სახელი, გვარი, ელფოსტა, როლები, ასევე ანგარიშების გამორთვა, წაშლა, წერილის გაგზავნა და გაერთიანება. ახალი ადამიანის დასამატებლად ან დადასტურების სათხოვნელად გამოიყენეთ მოწვევების მმართველი ჩანართში „მომხმარებლები“."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "როლი"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "ჩვენება სარედაქციო გუნდის გვერდზე"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "აირჩიეთ ამ პირის როლები ჟურნალში. მარჯვენა სვეტში მიუთითეთ, უნდა გამოჩნდეს თუ არა იგი ამ როლით საჯარო სარედაქციო გუნდის გვერდზე — ნაგულისხმევად არ ჩანს."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "ეს როლი სარედაქციო გუნდის გვერდზე არ ჩანს. ეს თითოეული როლისთვის განისაზღვრება ჩანართში „როლები“; რეცენზენტები ჩამოთვლილია დასრულებული რეცენზიების და არა როლის მიხედვით."

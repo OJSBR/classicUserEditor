@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "Bu dergide kayıtlı kullanıcıların doğrudan düzenlenmesi: ad, soyad, e-posta, roller ile hesapları devre dışı bırakma, kaldırma, e-posta gönderme ve birleştirme. Yeni birini eklemek veya kişiden onay istemek için Kullanıcılar sekmesindeki davet yöneticisini kullanın."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "Rol"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "Yayın Kurulu sayfasında göster"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "Bu kişinin dergideki rollerini seçin. Sağdaki sütunda, o rolle herkese açık Yayın Kurulu sayfasında görünüp görünmeyeceğini belirleyin — varsayılan olarak görünmez."
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "Bu rol Yayın Kurulu sayfasında görünmez. Bu, Roller sekmesinde her rol için ayarlanır; hakemler rollerine göre değil, tamamladıkları değerlendirmelere göre listelenir."

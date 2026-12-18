@@ -25,21 +25,11 @@ msgid "plugins.generic.classicUserEditor.tab.description"
 msgstr "このジャーナルに登録済みの利用者を直接編集します: 名、姓、メールアドレス、役割のほか、アカウントの無効化・削除・メール送信・統合も行えます。新しい人を追加したり、本人に確認を依頼したりする場合は、「ユーザー」タブの招待管理を使ってください。"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.role"
-msgstr "役割"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.column.masthead"
-msgstr "編集委員ページに表示する"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.hint"
-msgstr "このジャーナルでのその人の役割を選びます。右の列では、その役割で公開の編集委員ページに掲載するかどうかを選びます。既定では掲載されません。"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible"
-msgstr "—"
 
 #, fuzzy
-msgid "plugins.generic.classicUserEditor.roles.notEligible.description"
-msgstr "この役割は編集委員ページには表示されません。表示するかどうかは「役割」タブで役割ごとに設定します。査読者は役割ではなく、完了した査読に基づいて掲載されます。"
